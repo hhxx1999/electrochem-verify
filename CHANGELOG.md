@@ -2,6 +2,14 @@
 
 本仓此前没有 changelog；本文件自 2026-12-11 起记录变更。
 
+## [0.3.0] - 2026-12-15
+
+### Added
+
+- 从 zotbatch 迁入 echemDB 适配器 `diagnose/echemdb.py`，支持 `python -m diagnose.echemdb convert` 和 `pair`。
+- 新增可选依赖组 `[echemdb]`（`pyyaml>=6`），核心保持零依赖。
+- 新增 5 个 unittest 用例和 echemDB 真实条目夹具。CI 在零依赖测试后安装 PyYAML 并运行适配器测试。
+
 ## [0.2.1] - 2026-12-11
 
 - `diagnose/lsv.py`：阈值改为在 import 期从 `diagnose/criteria.json` 读取（单一口径来源）。

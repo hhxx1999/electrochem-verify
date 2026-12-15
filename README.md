@@ -1,6 +1,8 @@
 # electrochem-verify
 
-**Version: 0.2.1 (tag `v0.2.1`; strict-contract live re-run on 2026-12-11: 4/12 Pass@1, 12/12 final)**
+**Version: 0.3.0**
+
+The `v0.2.1` strict-contract live re-run on 2026-12-11 reached 4/12 Pass@1 and 12/12 final passes.
 
 > A zero-dependency Python toolkit for deterministic electrochemistry, energy-balance, COMSOL-input verification, research trajectories, and Agent Skills.
 
@@ -28,6 +30,20 @@ Core verification, mock evaluation, and unit tests use Python 3.10+ standard lib
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+### Convert echemDB entries for LSV diagnosis
+
+The core keeps zero runtime dependencies. Install the optional echemDB adapter from the repository root to read YAML with PyYAML.
+
+```bash
+pip install -e ".[echemdb]"
+python -m diagnose.echemdb convert --yaml tests/fixtures/echemdb/engstfeld_2018_f4b_1.yaml --csv tests/fixtures/echemdb/engstfeld_2018_f4b_1.csv --out converted
+python -m diagnose.echemdb pair --a-yaml a.yaml --a-csv a.csv --b-yaml b.yaml --b-csv b.csv --out paired
+```
+
+`convert` writes `A.csv`, `meta.json` (with `b` set to `null`), and `manifest.json` with source identifiers and SHA-256 hashes. For `pair`, supply two matching YAML/CSV sets. It also writes `B.csv` and records both entries in the JSON files. Existing output files are never overwritten.
+
+The CSV columns are `potential_v` and `current_density_ma_cm2`. The adapter preserves scan order. The bundled CV fixture illustrates conversion only. Check the scan direction and pH measurement provenance before comparing LSVs.
 
 ### Run a verifier
 
